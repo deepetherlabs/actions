@@ -39,4 +39,19 @@ jobs:
       env:
         GITHUB_ACTOR: ${{ github.actor }}
         GITHUB_TOKEN: ${{ github.token }}
+    # Shows the published version in the checks box of the pull request
+    - name: Report Version on Pull Request
+      if: github.event_name == 'pull_request'
+      run: |
+        gh api "repos/${{ github.repository }}/check-runs" \
+          -f name="Version" \
+          -f head_sha="$HEAD_SHA" \
+          -f status=completed \
+          -f conclusion=success \
+          -f "output[title]=$VERSION" \
+          -f "output[summary]=Published Docker image tag: \`$VERSION\`"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ steps.get_version.outputs.version }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     needs: [test]
