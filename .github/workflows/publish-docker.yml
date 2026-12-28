@@ -21,7 +21,7 @@ jobs:
     - name: Install DevSpace
       uses: loft-sh/setup-devspace@main
     - name: Install Task
-      uses: arduino/setup-task@v2
+      uses: arduino/setup-task@v3
       with:
         version: 3.x
         repo-token: ${{ github.token }}
